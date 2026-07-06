@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M&amp;A Accretion / Dilution Calculator</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>M&amp;A Accretion / Dilution Calculator</h1>
+        <p class="app__subtitle">
+          Estimate the EPS impact of an acquisition. All figures ignore taxes,
+          synergies, and transaction costs. Shares and net income are in millions.
+        </p>
+      </header>
+
+      <div class="layout">
+        <form id="deal-form" class="card inputs" autocomplete="off">
+          <fieldset>
+            <legend>Acquirer</legend>
+            <label>
+              Share price ($)
+              <input type="number" step="any" id="acquirerPrice" value="50" />
+            </label>
+            <label>
+              Diluted shares outstanding (mm)
+              <input type="number" step="any" id="acquirerShares" value="100" />
+            </label>
+            <label>
+              Net income ($mm)
+              <input type="number" step="any" id="acquirerNetIncome" value="200" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Target</legend>
+            <label>
+              Current share price ($)
+              <input type="number" step="any" id="targetPrice" value="20" />
+            </label>
+            <label>
+              Diluted shares outstanding (mm)
+              <input type="number" step="any" id="targetShares" value="50" />
+            </label>
+            <label>
+              Net income ($mm)
+              <input type="number" step="any" id="targetNetIncome" value="50" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Deal terms</legend>
+            <label>
+              Offer premium over target price (%)
+              <input type="number" step="any" id="offerPremiumPct" value="30" />
+            </label>
+            <label>
+              Consideration paid in cash (%)
+              <input type="number" step="any" min="0" max="100" id="cashPct" value="50" />
+              <span class="hint" id="mixHint">50% cash / 50% stock</span>
+            </label>
+            <label>
+              Interest rate on new debt (%)
+              <input type="number" step="any" id="debtRatePct" value="6" />
+            </label>
+          </fieldset>
+        </form>
+
+        <section class="results">
+          <div class="card">
+            <h2>Transaction</h2>
+            <dl class="metrics">
+              <div><dt>Offer price per share</dt><dd id="out-offerPricePerShare">–</dd></div>
+              <div><dt>Total target equity value</dt><dd id="out-totalEquityValue">–</dd></div>
+              <div><dt>Cash consideration (new debt)</dt><dd id="out-cashConsideration">–</dd></div>
+              <div><dt>Stock consideration</dt><dd id="out-stockConsideration">–</dd></div>
+              <div><dt>New shares issued</dt><dd id="out-newSharesIssued">–</dd></div>
+              <div><dt>New interest expense</dt><dd id="out-newInterestExpense">–</dd></div>
+            </dl>
+          </div>
+
+          <div class="card">
+            <h2>Pro forma</h2>
+            <dl class="metrics">
+              <div><dt>Combined net income</dt><dd id="out-proFormaNetIncome">–</dd></div>
+              <div><dt>Diluted share count</dt><dd id="out-proFormaShares">–</dd></div>
+              <div><dt>Acquirer standalone EPS</dt><dd id="out-acquirerStandaloneEps">–</dd></div>
+              <div><dt>Pro forma EPS</dt><dd id="out-proFormaEps">–</dd></div>
+            </dl>
+            <div class="verdict" id="out-verdict">
+              <span class="verdict__label">Accretion / (Dilution)</span>
+              <span class="verdict__value" id="out-accretionDilutionPct">–</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Sensitivity — cash / stock mix</h2>
+            <table class="sensitivity">
+              <thead>
+                <tr>
+                  <th>Cash</th>
+                  <th>Stock</th>
+                  <th>Pro forma EPS</th>
+                  <th>Accretion / (Dilution)</th>
+                </tr>
+              </thead>
+              <tbody id="sensitivity-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
