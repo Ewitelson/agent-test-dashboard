@@ -19,7 +19,10 @@ const usd = (n) =>
     maximumFractionDigits: 2,
   }).format(n);
 
-const usdMM = (n) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 1 })}mm`;
+const usdMM = (n) =>
+  `${n < 0 ? "-" : ""}$${Math.abs(n).toLocaleString("en-US", {
+    maximumFractionDigits: 1,
+  })}mm`;
 
 const eps = (n) =>
   new Intl.NumberFormat("en-US", {
@@ -40,6 +43,7 @@ function readInputs() {
     const v = parseFloat(el.value);
     values[id] = Number.isFinite(v) ? v : 0;
   }
+  values.cashPct = Math.min(100, Math.max(0, values.cashPct));
   return values;
 }
 
